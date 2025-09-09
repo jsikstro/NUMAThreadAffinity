@@ -12,3 +12,29 @@ Setting the affinity will cause the thread to migrate to a core on that affinity
 
 >  If the thread specified by pid is not currently running on one of the CPUs specified in mask, then that thread is migrated to one of the CPUs specified in mask.
 
+## Example
+
+```bash
+$ gcc -lnuma -lpthread main.c
+$ ./a.out
+Running on CPU/core: 11
+Running on CPU/core: 17
+Set returned by pthread_getaffinity_np() contained:
+    CPU 0
+    CPU 1
+    CPU 2
+    CPU 3
+    CPU 4
+    CPU 5
+    CPU 6
+    CPU 7
+    CPU 16
+    CPU 17
+    CPU 18
+    CPU 19
+    CPU 20
+    CPU 21
+    CPU 22
+    CPU 23
+```
+
