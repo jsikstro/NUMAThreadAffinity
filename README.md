@@ -8,8 +8,10 @@ Using [`numa_sched_setaffinity`](https://man7.org/linux/man-pages/man3/numa.3.ht
 
 Setting the affinity will cause the thread to migrate to a core on that affinity list if not already running on one. From the manpages:
 
+[pthread_setaffinity_np(3)](https://man7.org/linux/man-pages/man3/pthread_setaffinity_np.3.html):
 > The pthread_setaffinity_np() function sets the CPU affinity mask of the thread thread to the CPU set pointed to by cpuset.  If the call is successful, and the thread is not currently running on one of the CPUs in cpuset, then it is migrated to one of those CPUs.
 
+[sched_setaffinity(2)](https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html):
 >  If the thread specified by pid is not currently running on one of the CPUs specified in mask, then that thread is migrated to one of the CPUs specified in mask.
 
 ## Example
